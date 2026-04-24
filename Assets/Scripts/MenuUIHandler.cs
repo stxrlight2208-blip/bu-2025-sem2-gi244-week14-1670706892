@@ -49,5 +49,6 @@ public class MenuUIHandler : MonoBehaviour
     public void LoadColorClicked()
     {
         MainManager.GetInstance().LoadColor();
+        ColorPicker.SelectColor(MainManager.GetInstance().TeamColor);
     }
 }
