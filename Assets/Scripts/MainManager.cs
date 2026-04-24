@@ -36,7 +36,7 @@ public class MainManager : MonoBehaviour
 
 public void SaveColor()
     {
-        string folder = "C:\\Users\\Sitang sermsook\\Desktop";
+        string folder = Application.persistentDataPath; //"C:\\Users\\Sitang sermsook\\Desktop";
         string fileName = "saveData.json";
         string fullPath = Path.Combine(folder, fileName);
 
@@ -45,6 +45,7 @@ public void SaveColor()
         data.MyName = "Bugaboo";
         string j = JsonUtility.ToJson(data);
         Debug.Log(j);
+        Debug.Log(fullPath);
 
         File.WriteAllText(fullPath, j);
         //PlayerPrefs.SetString("saveData", j);
@@ -57,9 +58,20 @@ public void SaveColor()
 
     public void LoadColor()
     {
-        string j = PlayerPrefs.GetString("saveData");
-        SaveData data = JsonUtility.FromJson<SaveData>(j);
-        TeamColor = data.TeamColor;
+        string folder = Application.persistentDataPath; //"C:\\Users\\Sitang sermsook\\Desktop";
+        string fileName = "saveData.json";
+        string fullPath = Path.Combine(folder, fileName);
+
+        if (File.Exists(fullPath))
+        {
+
+            string j = File.ReadAllText(fullPath);
+
+            //string j = PlayerPrefs.GetString("saveData");
+            SaveData data = JsonUtility.FromJson<SaveData>(j);
+            TeamColor = data.TeamColor;
+
+        }
 
         //TeamColor.r = PlayerPrefs.GetFloat("TeamColor.r");
         //TeamColor.g = PlayerPrefs.GetFloat("TeamColor.g");
